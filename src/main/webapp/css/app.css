@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {
+    --green: #4FA866;
+    --dark: #245B43;
+    --soft: #EDF7F0;
+    --canvas: #F7F8F7;
+    --ink: #171A18;
+    --muted: #6F746F;
+    --line: #E5E8E5
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px
+}
+
+.app {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 64px 64px
+}
+
+.app.app-form {
+    max-width: 900px
+}
+
+.app.app-detail {
+    max-width: 1000px
+}
+
+.topbar {
+    height: 82px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.brand {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--green);
+    color: #fff;
+    display: grid;
+    place-items: center
+}
+
+.nav-link {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 14px !important
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--dark);
+    background: var(--soft)
+}
+
+.head {
+    padding: 48px 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px
+}
+
+.app-form .head,
+.app-detail .head {
+    padding-bottom: 28px
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -.035em;
+    font-weight: 700;
+    margin: 0 0 8px
+}
+
+.sub {
+    color: var(--muted);
+    margin: 0
+}
+
+.eyebrow {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: 10px
+}
+
+.btn {
+    border-radius: 11px;
+    font-weight: 600;
+    padding: 11px 17px
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--green);
+    --bs-btn-border-color: var(--green);
+    --bs-btn-hover-bg: var(--dark);
+    --bs-btn-hover-border-color: var(--dark)
+}
+
+.btn-light {
+    background: #fff;
+    border: 1px solid #b9d9c1;
+    color: var(--dark)
+}
+
+.btn-light:hover {
+    background: var(--soft);
+    color: var(--dark)
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(23, 42, 28, .045);
+    overflow: hidden
+}
+
+.app-form .panel,
+.app-detail .panel {
+    padding: 28px
+}
+
+.panel-head {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0
+}
+
+.count {
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.table {
+    --bs-table-bg: transparent;
+    margin: 0;
+    vertical-align: middle
+}
+
+.table th {
+    padding: 14px 20px;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap
+}
+
+.table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #eff1ef;
+    color: #3f4541;
+    white-space: nowrap
+}
+
+.table tbody tr:last-child td {
+    border: 0
+}
+
+.table tbody tr:hover {
+    background: #fbfdfb
+}
+
+.patient-link {
+    color: var(--dark);
+    font-weight: 700;
+    text-decoration: none
+}
+
+.patient-link:hover {
+    text-decoration: underline
+}
+
+.patient-name {
+    color: var(--ink);
+    font-weight: 600
+}
+
+.badge-soft {
+    display: inline-flex;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--dark);
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.notice {
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    border: 1px solid #c9e4d0;
+    background: var(--soft);
+    color: var(--dark);
+    border-radius: 12px;
+    font-weight: 600
+}
+
+.notice i {
+    margin-right: 8px
+}
+
+.section-label {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin: 0 0 20px
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--line);
+    background: #fbfcfb;
+    border-radius: 11px;
+    padding: 11px 13px;
+    font-size: 14px;
+    min-height: 46px
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(79, 168, 102, .14)
+}
+
+.actions {
+    border-top: 1px solid var(--line);
+    margin-top: 26px;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px
+}
+
+.app-form .actions {
+    justify-content: flex-end
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line)
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: var(--soft);
+    color: var(--dark);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    font-weight: 700
+}
+
+.name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px
+}
+
+.label {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 6px
+}
+
+.value {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0
+}
+
+.qr {
+    background: #fbfcfb;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    text-align: center;
+    padding: 18px
+}
+
+.qr img {
+    width: 128px;
+    height: 128px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px
+}
+
+.qr p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0 0
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(79, 168, 102, .3);
+    outline-offset: 2px
+}
+
+@media(max-width:900px) {
+    .app {
+        padding: 0 24px 40px
+    }
+
+    .head {
+        align-items: start;
+        flex-direction: column
+    }
+}
+
+@media(max-width:700px) {
+    .app {
+        padding: 0 20px 40px
+    }
+
+    .app-form .panel,
+    .app-detail .panel {
+        padding: 20px
+    }
+
+    .app-detail .actions {
+        align-items: stretch;
+        flex-direction: column
+    }
+}

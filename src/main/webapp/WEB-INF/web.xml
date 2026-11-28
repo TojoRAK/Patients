@@ -22,7 +22,7 @@
 
     <context-param>
         <param-name>controller</param-name>
-        <param-value>main.java.controllers</param-value>
+        <param-value>controllers</param-value>
     </context-param>
     <context-param>
         <param-name>view.prefix</param-name>
@@ -61,6 +61,19 @@
         <servlet-name>WelcomeServlet</servlet-name>
         <url-pattern>/</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>/css/*</url-pattern>
+    </servlet-mapping>
 
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>/js/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>/images/*</url-pattern>
+    </servlet-mapping>
 
 </web-app>

@@ -1,1 +1,30 @@
-build/*
+# Build et artefacts de compilation
+/build/
+/target/
+/out/
+*.class
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env/
+.env.*
+!.env.example
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+*.swp
+
+# Système d'exploitation
+.DS_Store
+Thumbs.db

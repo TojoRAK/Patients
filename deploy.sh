@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-APP_NAME="Patients"
+APP_NAME="Sante"
 SRC_DIR="src/main/java"
 WEB_DIR="src/main/webapp"
 BUILD_DIR="build"
