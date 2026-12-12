@@ -19,6 +19,7 @@ public class PatientService {
         this.patientRepository = patientRepository;
     }
 
+    @Transactional
     public PatientDto create(Patient p){
         Patient created = this.patientRepository.save(p);
         return new PatientDto(created);

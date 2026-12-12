@@ -9,6 +9,7 @@ LIB_DIR="lib"
 TOMCAT_WEBAPPS="/opt/apache-tomcat-9.0.104/webapps"
 
 FRAMEWORK_JAR="$LIB_DIR/Framework.jar"
+RABBITMQ_JAR="$LIB_DIR/amqp-client-5.38.0.jar"
 
 echo "=== Nettoyage ==="
 rm -rf "$BUILD_DIR"
@@ -21,7 +22,7 @@ find "$SRC_DIR" -name "*.java" > sources.txt
 
 javac \
     -parameters \
-    -cp "$FRAMEWORK_JAR" \
+    -cp "$FRAMEWORK_JAR:$RABBITMQ_JAR"  \
     -d "$BUILD_DIR/WEB-INF/classes" \
     @sources.txt
 
@@ -29,6 +30,7 @@ rm sources.txt
 
 echo "=== Copie des librairies ==="
 cp "$FRAMEWORK_JAR" "$BUILD_DIR/WEB-INF/lib/"
+cp "$RABBITMQ_JAR" "$BUILD_DIR/WEB-INF/lib/"
 
 echo "=== Copie des ressources web ==="
 cp -r "$WEB_DIR"/* "$BUILD_DIR/"

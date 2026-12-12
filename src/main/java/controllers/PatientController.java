@@ -7,6 +7,8 @@ import framework.utils.Redirect;
 import models.Patient;
 import org.springframework.context.ApplicationContext;
 
+import config.RabbitMQ;
+import dto.PatientDto;
 import services.PatientService;
 import services.SexeService;
 
@@ -23,9 +25,10 @@ public class PatientController {
         return mav;
     }
     @Url(url="/patients/create", method = "POST")
-    public Redirect create(Patient patient, ApplicationContext ctx){
+    public Redirect create(Patient patient, ApplicationContext ctx) throws Exception{
         PatientService patientService = ctx.getBean(PatientService.class);
-        patientService.create(patient);
+        PatientDto created = patientService.create(patient);
+        RabbitMQ.envoyerMessage(String.valueOf(created.getId()));
         return new Redirect("/patients", null, null);
     }
     @Url(url = "/patients/delete", method = "POST")
