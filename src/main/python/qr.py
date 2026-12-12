@@ -4,10 +4,14 @@ from pathlib import Path
 
 import qrcode
 
+from rabbit_mq import RabbitMQ
+
 BACKEND = "localhost:8080"
 CDN_PATH = Path("/usr/local/cdn/patients")
 CDN_LINK = "http://localhost:77"
 PATIENTS_ENDPOINT = "/Sante/api/patients"
+
+
 
 
 def get_patients():
@@ -36,20 +40,35 @@ def get_patients():
     finally:
         conn.close()
 
-def main():
-    patients = get_patients()
+def traitement(message):
     CDN_PATH.mkdir(parents=True, exist_ok=True)
+    patient_id = message
+    qr_directory = CDN_PATH / str(patient_id) / "qrcode"
+    qr_directory.mkdir(parents=True, exist_ok=True)
 
-    for patient in patients:
-        patient_id = patient["id"]
-        qr_directory = CDN_PATH / str(patient_id) / "qrcode"
-        qr_directory.mkdir(parents=True, exist_ok=True)
+    file_path = qr_directory / f"{patient_id}-qrcode.jpeg"
+    if not file_path.is_file():
+        image = qrcode.make(f"{CDN_LINK}/patients/{patient_id}")
+        image.save(file_path)
+        print(f"Image enregistrée ici : {file_path.resolve()}")
 
-        file_path = qr_directory / f"{patient_id}-qrcode.jpeg"
-        if not file_path.is_file():
-            image = qrcode.make(f"{CDN_LINK}/patients/{patient_id}")
-            image.save(file_path)
-            print(f"Image enregistrée ici : {file_path.resolve()}")
+
+def main():
+    # patients = get_patients()
+    rabbit_client = RabbitMQ()    
+    rabbit_client.connect("patients")
+    rabbit_client.consume("patients",traitement)
+
+    # for patient in patients:
+    #     patient_id = patient["id"]
+    #     qr_directory = CDN_PATH / str(patient_id) / "qrcode"
+    #     qr_directory.mkdir(parents=True, exist_ok=True)
+
+    #     file_path = qr_directory / f"{patient_id}-qrcode.jpeg"
+    #     if not file_path.is_file():
+    #         image = qrcode.make(f"{CDN_LINK}/patients/{patient_id}")
+    #         image.save(file_path)
+    #         print(f"Image enregistrée ici : {file_path.resolve()}")
 
 
 if __name__ == "__main__":
