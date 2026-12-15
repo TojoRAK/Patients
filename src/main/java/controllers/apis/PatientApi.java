@@ -22,4 +22,5 @@ public class PatientApi {
         return this.patientService.findAll();
     }
 
+
 }
